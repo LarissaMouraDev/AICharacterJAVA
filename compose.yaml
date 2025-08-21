@@ -1,0 +1,9 @@
+services:
+  postgres:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=AI'
+      - 'POSTGRES_PASSWORD=AI'
+      - 'POSTGRES_USER=AI'
+    ports:
+      - '5432-5432'

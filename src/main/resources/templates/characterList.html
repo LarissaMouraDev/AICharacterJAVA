@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character List</title>
+</head>
+<body>
+<h2>Character List</h2>
+<a href="/characters/new">Create New Character</a>
+
+<table>
+  <thead>
+  <tr>
+    <th>Name</th>
+    <th>Species</th>
+    <th>Starting Level</th>
+    <th>Special Ability</th>
+    <th>Creation Date</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="character : ${characters}">
+    <td th:text="${character.name}"></td>
+    <td th:text="${character.species}"></td>
+    <td th:text="${character.startingLevel}"></td>
+    <td th:text="${character.specialAbility}"></td>
+    <td th:text="${character.creationDate}"></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>

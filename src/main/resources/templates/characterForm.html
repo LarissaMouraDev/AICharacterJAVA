@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Character</title>
+</head>
+<body>
+<h2>Create a New Character</h2>
+
+<form action="/characters/save" method="post" th:object="${character}">
+  <div>
+    <label for="name">Name</label>
+    <input type="text" th:field="*{name}" />
+    <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+  </div>
+
+  <div>
+    <label for="species">Species</label>
+    <select id="species" name="species" th:field="*{species}">
+      <option value="HUMAN">Human</option>
+      <option value="CYBORG">Cyborg</option>
+      <option value="ALIEN">Alien</option>
+      <option value="ANDROID">Android</option>
+    </select>
+    <div th:if="${#fields.hasErrors('species')}" th:errors="*{species}"></div>
+  </div>
+
+  <div>
+    <label for="level">Starting Level</label>
+    <input type="number" id="level" name="startingLevel" th:field="*{startingLevel}" />
+    <div th:if="${#fields.hasErrors('startingLevel')}" th:errors="*{startingLevel}"></div>
+  </div>
+
+  <div>
+    <label for="ability">Special Ability</label>
+    <input type="text" id="ability" name="specialAbility" th:field="*{specialAbility}" />
+    <div th:if="${#fields.hasErrors('specialAbility')}" th:errors="*{specialAbility}"></div>
+  </div>
+
+  <div>
+    <label for="bio">Bio (optional)</label>
+    <textarea id="bio" name="bio" th:field="*{bio}"></textarea>
+  </div>
+
+  <div>
+    <label for="creationDate">Creation Date</label>
+    <input type="date" id="creationDate" name="creationDate" th:field="*{creationDate}" />
+    <div th:if="${#fields.hasErrors('creationDate')}" th:errors="*{creationDate}"></div>
+  </div>
+
+  <button type="submit">Save Character</button>
+</form>
+</body>
+</html>
